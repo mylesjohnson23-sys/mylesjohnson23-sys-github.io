@@ -144,6 +144,35 @@ footer{background:#1A1613;color:rgba(237,228,214,.78);padding:clamp(44px,5vw,64p
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1,.hero-side,.reveal{opacity:1;transform:none}.hero img{transform:none}}
 
+
+/* DESKTOP REFINEMENT (Founder + CD 11/30): desktop only; mobile layout untouched */
+@media (min-width:901px){
+  .hero{height:70vh;height:70svh;min-height:500px;max-height:700px}
+  .hero h1{font-size:clamp(3rem,6vw,6rem)}
+  .hero-copy{left:max(5vw,calc((100vw - 1240px)/2));right:max(5vw,calc((100vw - 1240px)/2))}
+  .manifesto{padding:44px max(6vw,20px)}
+  .manifesto p{font-size:clamp(1.8rem,2.6vw,2.5rem);max-width:30ch}
+  .inspire{grid-template-columns:1.15fr 1fr;padding:0 max(0px,calc((100vw - 1240px)/2));background:var(--linen)}
+  .ritual{background:var(--paper)}
+  .inspire figure{min-height:clamp(300px,27vw,390px)}
+  .ritual{padding:36px clamp(32px,4vw,56px)}
+  .ritual h2{font-size:clamp(2.1rem,2.7vw,2.7rem);margin:.7rem 0 .8rem}
+  .ritual .lede{margin-bottom:1.3rem}
+  .moments li{padding:.6rem 0}
+  .discover{padding-top:56px}
+  .d-head,.pieces{max-width:1240px}
+  .d-head h2{font-size:clamp(2.2rem,3.2vw,3.1rem)}
+  .fields{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+  .field{min-height:clamp(170px,17vw,240px)}
+  .pieces{padding:32px max(5vw,20px) 52px}
+  .piece h3{font-size:clamp(1.8rem,2.3vw,2.2rem)}
+  .connect{padding:48px max(6vw,20px)}
+  .connect h2{font-size:clamp(2.2rem,3.2vw,3rem);margin:.6rem auto .5rem}
+  .connect .lede{margin-bottom:1.3rem}
+  .connect .mark{font-size:clamp(12rem,24vw,20rem)}
+  .f,.legal{max-width:1240px}
+  footer{padding:44px max(5vw,20px) 22px}
+}
 @media (max-width:900px){
   .menu{display:block}
   .links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:rgba(244,239,231,.98);color:var(--ink);box-shadow:0 10px 24px rgba(35,30,26,.12)}
