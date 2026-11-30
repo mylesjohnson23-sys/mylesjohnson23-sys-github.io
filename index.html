@@ -3,1230 +3,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHAIR — Goodness in Every Breath</title>
+<title>KHAIR — Make Space for the Ritual</title>
+<meta name="description" content="KHAIR makes Thai-rooted essentials for meditation, intentional living and everyday rituals. Cushions filled with natural Thai kapok. Goodness in Every Breath.">
+<meta property="og:title" content="KHAIR — Make Space for the Ritual">
+<meta property="og:description" content="Thoughtfully crafted essentials for your quiet moments.">
+<meta property="og:url" content="https://khairwellness.com/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://khairwellness.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --sandstone: #C8B89A;
-  --sandstone-light: #E8DDD0;
-  --sandstone-faint: #F5F0E8;
-  --earth: #2A2420;
-  --earth-mid: #3D3530;
-  --earth-soft: #6B5F58;
-  --olive: #7A8B6F;
-  --clay: #A0725A;
-  --soft-white: #FAF8F4;
-  --gold: #B89A5A;
-  --gold-light: #D4B87A;
-  --gold-muted: #8B7A4A;
-  --paper: #F2EDE4;
+:root{
+  --paper:#F2EDE4; --soft:#FAF8F4; --sand:#C8B89A; --sand-light:#E8DDD0;
+  --earth:#2A2420; --earth-mid:#3D3530; --earth-soft:#6B5F58;
+  --slate:#5E6266; --stone:#A9A39A; --crimson:#7A2E2A; --forest:#55634F;
+  --gold:#B89A5A; --gold-light:#D4B87A; --gold-muted:#8B7A4A;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--soft);color:var(--earth);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 2.5rem}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-muted);display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem}
+.eyebrow::before{content:'';width:36px;height:1px;background:currentColor}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.08;letter-spacing:-.005em}
+h2{font-size:clamp(2.4rem,4.6vw,3.9rem)}
+h2 em,h1 em{font-style:italic}
+.lede{font-size:17px;color:var(--earth-soft);max-width:520px}
+.btn{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:16px 34px;border:1px solid var(--gold);background:var(--gold);color:var(--earth);transition:background .25s,color .25s}
+.btn:hover,.btn:focus-visible{background:transparent;color:var(--gold-light)}
+.btn.ghost{background:transparent;color:var(--earth);border-color:var(--earth)}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:var(--earth);color:var(--soft)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--soft-white);
-  color: var(--earth);
-  font-family: 'Jost', sans-serif;
-  font-weight: 300;
-  overflow-x: hidden;
-}
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,box-shadow .35s}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:var(--serif);font-size:1.6rem;letter-spacing:.42em;text-decoration:none;color:var(--sand-light);transition:color .35s}
+.logo span{font-size:.62em;letter-spacing:.1em;color:var(--gold);margin-left:.2rem}
+.nav-links{display:flex;gap:2.4rem;list-style:none}
+.nav-links a{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:rgba(232,221,208,.75);transition:color .25s}
+.nav-links a:hover{color:var(--gold-light)}
+nav.solid{background:rgba(242,237,228,.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(42,36,32,.08)}
+nav.solid .logo{color:var(--earth)}
+nav.solid .nav-links a{color:var(--earth-soft)}
+nav.solid .nav-links a:hover{color:var(--earth)}
 
-/* ─── CURSOR ─── */
-.cursor {
-  width: 10px; height: 10px;
-  background: var(--gold);
-  border-radius: 50%;
-  position: fixed; top: 0; left: 0;
-  pointer-events: none; z-index: 9999;
-  mix-blend-mode: multiply;
-}
-.cursor-ring {
-  width: 38px; height: 38px;
-  border: 1.5px solid var(--gold-muted);
-  border-radius: 50%;
-  position: fixed; top: 0; left: 0;
-  pointer-events: none; z-index: 9998;
-  transition: transform 0.4s ease;
-  opacity: 0.5;
-}
+/* HERO */
+#hero{min-height:100vh;min-height:100svh;background:var(--earth);color:var(--sand-light);display:grid;grid-template-columns:1.15fr 1fr;position:relative;overflow:hidden}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:9rem 4rem 6rem max(2.5rem,calc((100vw - 1200px)/2 + 2.5rem));position:relative;z-index:1}
+.hero-copy .eyebrow{color:var(--gold)}
+#hero h1{font-size:clamp(3.4rem,7vw,6.6rem);color:var(--sand-light);margin-bottom:2rem}
+#hero h1 em{color:var(--gold-light)}
+#hero p{font-size:17px;color:rgba(232,221,208,.7);max-width:400px;margin-bottom:3rem}
+.hero-visual{position:relative;background:var(--earth-mid)}
+/* Photo slot: replace with Owl Photography hero (Meditation Set, Slate & Stone) */
+.photo{position:relative;overflow:hidden;background:linear-gradient(160deg,#4a423c 0%,#3a332e 55%,#2f2925 100%)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.texture::after{content:'';position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+.hero-visual .photo{position:absolute;inset:0}
+.hero-mark{position:absolute;right:8%;bottom:10%;font-family:var(--serif);font-size:clamp(6rem,14vw,13rem);line-height:1;color:rgba(232,221,208,.07);z-index:1;pointer-events:none}
 
-/* ─── GRAIN ─── */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none; z-index: 9000; opacity: 0.35;
-}
+/* COLLECTION */
+section{padding:8.5rem 0}
+#collection{background:var(--soft)}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4.5rem}
+.set{display:grid;grid-template-columns:1.1fr 1fr;background:var(--earth);color:var(--sand-light);margin-bottom:2px}
+.set .photo{min-height:460px}
+.set-body{padding:4.5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.role{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.set h3{font-size:clamp(2.2rem,3.4vw,3rem);margin-bottom:1.2rem}
+.set h3 em{color:var(--gold-light)}
+.set p{color:rgba(232,221,208,.68);margin-bottom:2rem;max-width:420px}
+.details{list-style:none;display:flex;flex-direction:column;gap:.65rem;font-size:14px}
+.details li{display:flex;gap:.9rem;align-items:baseline}
+.details li::before{content:'';flex:0 0 18px;height:1px;background:var(--gold);transform:translateY(-4px)}
+.set .details{color:rgba(232,221,208,.78)}
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.piece{background:var(--paper)}
+.piece .photo{aspect-ratio:4/3;background:linear-gradient(160deg,#d9cfc1,#c9bca9)}
+.piece-body{padding:3rem 3rem 3.5rem}
+.piece .role{color:var(--gold-muted)}
+.piece h3{font-size:2.1rem;margin-bottom:.8rem}
+.piece p{color:var(--earth-soft);margin-bottom:1.6rem;font-size:15px}
+.piece .details{color:var(--earth-soft)}
+.piece .details li::before{background:var(--gold-muted)}
+.colorways{display:flex;flex-wrap:wrap;gap:2.5rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(42,36,32,.1)}
+.cw{display:flex;align-items:center;gap:.9rem}
+.sw{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cw strong{display:block;font-weight:400;font-size:15px}
+.cw span{font-size:12px;color:var(--earth-soft)}
+.note{margin-top:2rem;font-size:13px;color:var(--earth-soft)}
 
-/* ─── NAV ─── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.75rem 3.5rem;
-  transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
-}
-nav.scrolled {
-  background: rgba(242,237,228,0.97);
-  backdrop-filter: blur(16px);
-  padding: 1.1rem 3.5rem;
-  box-shadow: 0 1px 0 rgba(42,36,32,0.1);
-}
-.nav-logo {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.8rem;
-  font-weight: 400;
-  letter-spacing: 0.4em;
-  color: var(--soft-white);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-nav.scrolled .nav-logo { color: var(--earth); }
-.nav-logo span { font-size: 0.6em; letter-spacing: 0.15em; color: var(--gold); margin-left: 4px; }
-.nav-links { display: flex; gap: 2.5rem; list-style: none; }
-.nav-links a {
-  font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
-  color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; position: relative;
-}
-nav.scrolled .nav-links a { color: var(--earth-soft); }
-.nav-links a::after {
-  content: ''; position: absolute; bottom: -3px; left: 0;
-  width: 0; height: 1px; background: var(--gold); transition: width 0.3s;
-}
-.nav-links a:hover::after { width: 100%; }
-.nav-links a:hover { color: white; }
-nav.scrolled .nav-links a:hover { color: var(--earth); }
-.nav-cta {
-  font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
-  color: var(--earth); background: var(--gold); padding: 12px 26px;
-  text-decoration: none; transition: background 0.2s, transform 0.2s;
-}
-.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+/* RITUAL */
+#ritual{background:var(--paper)}
+.ritual-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;align-items:start}
+.ritual-intro h2{margin-bottom:1.75rem}
+.ritual-intro .big{font-family:var(--serif);font-style:italic;font-size:1.7rem;line-height:1.4;color:var(--earth);margin:2.5rem 0 1.5rem}
+.steps{list-style:none;counter-reset:s;border-top:1px solid rgba(42,36,32,.12)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:4.5rem 1fr;gap:1.5rem;padding:2rem 0;border-bottom:1px solid rgba(42,36,32,.12)}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--gold)}
+.steps h3{font-size:1.55rem;margin-bottom:.35rem}
+.steps .time{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-muted);margin-bottom:.5rem}
+.steps p{color:var(--earth-soft);font-size:15px}
 
-/* ─── HERO ─── */
-#hero {
-  min-height: 100vh;
-  display: grid; grid-template-columns: 55% 45%;
-  position: relative; overflow: hidden;
-}
-.hero-left {
-  background: var(--earth);
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 9rem 5rem 7rem;
-  position: relative; overflow: hidden;
-}
-.hero-left::before {
-  content: 'خير';
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28rem; color: rgba(255,255,255,0.035);
-  pointer-events: none; line-height: 1; white-space: nowrap;
-}
-/* Animated gold line accent */
-.hero-left::after {
-  content: '';
-  position: absolute; left: 0; top: 0; bottom: 0;
-  width: 4px;
-  background: linear-gradient(to bottom, transparent 0%, var(--gold) 30%, var(--gold-light) 60%, transparent 100%);
-  opacity: 0.6;
-}
-.hero-eyebrow {
-  font-size: 11px; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 2.5rem;
-  opacity: 0; transform: translateY(20px);
-  animation: fadeUp 0.8s 0.3s forwards;
-  display: flex; align-items: center; gap: 1rem;
-}
-.hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--gold); }
-.hero-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(4rem, 7vw, 7rem);
-  font-weight: 300; line-height: 0.95;
-  color: var(--sandstone-light);
-  margin-bottom: 2.5rem;
-  opacity: 0; transform: translateY(30px);
-  animation: fadeUp 0.9s 0.5s forwards;
-  letter-spacing: -0.01em;
-}
-.hero-title em { font-style: italic; color: var(--gold-light); }
-.hero-title strong {
-  display: block; font-weight: 300;
-  font-size: 0.45em; letter-spacing: 0.3em;
-  text-transform: uppercase; color: var(--sandstone);
-  margin-bottom: 0.5rem; font-family: 'Jost', sans-serif;
-}
-.hero-body {
-  font-size: 15px; font-weight: 300; line-height: 1.9;
-  color: rgba(232,221,208,0.65); max-width: 420px;
-  margin-bottom: 3.5rem;
-  opacity: 0; transform: translateY(20px);
-  animation: fadeUp 0.9s 0.7s forwards;
-}
-.hero-actions {
-  display: flex; gap: 1.5rem; align-items: center;
-  opacity: 0; transform: translateY(20px);
-  animation: fadeUp 0.9s 0.9s forwards;
-}
-.btn-primary {
-  font-size: 11px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
-  color: var(--earth); background: var(--gold); padding: 16px 36px;
-  text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block;
-}
-.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
-.btn-ghost {
-  font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--sandstone); text-decoration: none;
-  border-bottom: 1px solid rgba(200,184,154,0.35); padding-bottom: 3px;
-  transition: border-color 0.2s, color 0.2s;
-}
-.btn-ghost:hover { color: var(--gold-light); border-color: var(--gold-light); }
+/* STORY */
+#story{background:var(--earth);color:var(--sand-light);position:relative;overflow:hidden}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;position:relative}
+#story .eyebrow{color:var(--gold)}
+#story h2{color:var(--sand-light);margin-bottom:2rem}
+#story h2 em{color:var(--gold-light)}
+#story p{color:rgba(232,221,208,.68);margin-bottom:1.4rem;max-width:500px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(232,221,208,.1);align-self:center}
+.pillar{background:var(--earth);padding:2.4rem 2rem}
+.pillar h3{font-size:1.45rem;color:var(--sand);margin-bottom:.6rem}
+.pillar p{font-size:14px;margin:0!important;color:rgba(232,221,208,.55)!important}
 
-.hero-right {
-  background: var(--paper);
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  padding: 8rem 4rem 6rem; position: relative; overflow: hidden;
-}
-.hero-right::after {
-  content: '';
-  position: absolute; bottom: 0; right: 0; width: 80%; height: 80%;
-  background: radial-gradient(ellipse at bottom right, rgba(184,154,90,0.15) 0%, transparent 70%);
-  pointer-events: none;
-}
-.hero-visual {
-  width: 100%; max-width: 360px; aspect-ratio: 3/4;
-  background: var(--sandstone-light);
-  position: relative; overflow: hidden;
-  opacity: 0; animation: fadeIn 1.2s 0.8s forwards;
-  box-shadow: 0 40px 80px rgba(42,36,32,0.15);
-}
-.hero-visual-inner {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  flex-direction: column; gap: 1.5rem;
-}
-.cushion-stack { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.zafu {
-  width: 140px; height: 70px;
-  background: var(--sandstone);
-  border-radius: 50%;
-  box-shadow: 0 15px 40px rgba(42,36,32,0.2), inset 0 -6px 16px rgba(0,0,0,0.08);
-  position: relative;
-}
-.zafu::after {
-  content: '';
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 75%; height: 55%;
-  background: rgba(255,255,255,0.12); border-radius: 50%;
-}
-.zabuton {
-  width: 200px; height: 20px;
-  background: var(--earth-soft);
-  border-radius: 4px;
-  box-shadow: 0 8px 24px rgba(42,36,32,0.2);
-}
-.hero-visual-label {
-  font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
-  color: var(--earth-soft); margin-top: 0.5rem; text-align: center;
-}
-.hero-visual-price {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.6rem; font-weight: 300;
-  color: var(--earth); letter-spacing: 0.05em;
-}
-.hero-tag {
-  position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
-  background: var(--earth); color: var(--sandstone-light);
-  padding: 1.5rem 1.75rem;
-  opacity: 0; animation: fadeUp 0.9s 1.2s forwards;
-}
-.hero-tag-eyebrow {
-  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 8px;
-}
-.hero-tag-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.2rem; font-weight: 300; font-style: italic; line-height: 1.4;
-}
+/* COMMUNITY */
+#community{background:var(--soft);text-align:center}
+#community .eyebrow{justify-content:center}
+#community .eyebrow::after{content:'';width:36px;height:1px;background:currentColor}
+#community h2{margin-bottom:1.5rem}
+#community .lede{margin:0 auto 2.75rem}
+.join{display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.consent{max-width:520px;margin:0 auto;font-size:13px;color:var(--earth-soft)}
+.consent a{color:var(--earth)}
 
-/* ─── MARQUEE ─── */
-.marquee-bar {
-  background: var(--earth); padding: 14px 0; overflow: hidden;
-  border-top: 1px solid rgba(184,154,90,0.2);
-  border-bottom: 1px solid rgba(184,154,90,0.2);
-}
-.marquee-track {
-  display: flex; animation: marquee 35s linear infinite; white-space: nowrap;
-}
-.marquee-item {
-  font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase;
-  color: rgba(200,184,154,0.5); padding: 0 2.5rem; flex-shrink: 0;
-}
-.marquee-item.accent { color: var(--gold); }
-@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* FOOTER */
+footer{background:var(--earth-mid);color:rgba(232,221,208,.6);padding:5rem 0 2rem}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;padding-bottom:3.5rem;border-bottom:1px solid rgba(232,221,208,.08)}
+.foot .logo{color:var(--sand-light);display:inline-block;margin-bottom:1rem}
+.sig{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--sand)}
+.foot h4{font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;font-size:14px}
+.foot a{text-decoration:none;color:rgba(232,221,208,.6)}
+.foot a:hover{color:var(--sand-light)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.75rem;font-size:12px;color:rgba(232,221,208,.35)}
 
-/* ─── SECTION SHARED ─── */
-section { position: relative; }
-.section-label {
-  font-size: 10px; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase;
-  color: var(--gold-muted); margin-bottom: 1.5rem;
-  display: flex; align-items: center; gap: 1rem;
-}
-.section-label::before {
-  content: ''; display: block; width: 40px; height: 1px; background: var(--gold-muted);
-}
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.8rem, 5vw, 4.5rem);
-  font-weight: 300; line-height: 1.05; color: var(--earth);
-}
-.section-title em { font-style: italic; color: var(--clay); }
+/* MOTION */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 
-/* ─── PHILOSOPHY ─── */
-#philosophy { background: var(--soft-white); padding: 9rem 0; }
-.philosophy-inner {
-  max-width: 1280px; margin: 0 auto; padding: 0 5rem;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center;
-}
-.philosophy-text .section-title { margin-bottom: 2.5rem; }
-.philosophy-text p {
-  font-size: 16px; font-weight: 300; line-height: 2;
-  color: var(--earth-soft); margin-bottom: 1.75rem; max-width: 500px;
-}
-.philosophy-stat {
-  display: flex; gap: 3rem; margin-top: 3rem; padding-top: 3rem;
-  border-top: 1px solid rgba(42,36,32,0.08);
-}
-.stat-item {}
-.stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1;
-}
-.stat-label {
-  font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--earth-soft); margin-top: 4px;
-}
-.philosophy-quote {
-  background: var(--earth); padding: 5rem; position: relative;
-}
-.philosophy-quote::before {
-  content: '"';
-  position: absolute; top: 2.5rem; left: 3.5rem;
-  font-family: 'Cormorant Garamond', serif; font-size: 10rem;
-  color: rgba(200,184,154,0.1); line-height: 1;
-}
-.philosophy-quote blockquote {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.9rem; font-weight: 300; font-style: italic; line-height: 1.6;
-  color: var(--sandstone-light); position: relative; z-index: 1;
-}
-.philosophy-quote cite {
-  display: block; margin-top: 2rem;
-  font-family: 'Jost', sans-serif; font-size: 10px;
-  letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-style: normal;
-}
-
-/* ─── VALUES ─── */
-#values { background: var(--paper); padding: 9rem 0; }
-.values-inner { max-width: 1280px; margin: 0 auto; padding: 0 5rem; }
-.values-header { margin-bottom: 5rem; }
-.values-grid {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
-  border: 1px solid rgba(42,36,32,0.1);
-}
-.value-card {
-  padding: 3.5rem 2.5rem;
-  border-right: 1px solid rgba(42,36,32,0.08);
-  transition: background 0.35s; position: relative; overflow: hidden;
-}
-.value-card:last-child { border-right: none; }
-.value-card::before {
-  content: ''; position: absolute; bottom: 0; left: 0;
-  width: 100%; height: 0; background: var(--earth);
-  transition: height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-.value-card:hover::before { height: 100%; }
-.value-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3.5rem; font-weight: 300; color: var(--sandstone);
-  line-height: 1; margin-bottom: 1.5rem;
-  transition: color 0.3s; position: relative; z-index: 1;
-}
-.value-title {
-  font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--earth); margin-bottom: 1rem;
-  transition: color 0.3s; position: relative; z-index: 1;
-}
-.value-desc {
-  font-size: 13px; font-weight: 300; line-height: 1.8; color: var(--earth-soft);
-  transition: color 0.3s; position: relative; z-index: 1;
-}
-.value-card:hover .value-num { color: var(--gold); }
-.value-card:hover .value-title,
-.value-card:hover .value-desc { color: var(--sandstone-light); }
-
-/* ─── PRODUCT HERO ─── */
-#products { background: var(--soft-white); padding: 9rem 0; }
-.products-inner { max-width: 1280px; margin: 0 auto; padding: 0 5rem; }
-.products-header {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 4rem; align-items: end; margin-bottom: 5rem;
-}
-.products-header-right p {
-  font-size: 16px; font-weight: 300; color: var(--earth-soft);
-  line-height: 1.9; max-width: 420px;
-}
-
-/* Set hero card */
-.product-set-hero {
-  background: var(--earth);
-  padding: 4rem 5rem;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 4rem; align-items: center;
-  margin-bottom: 3px;
-  position: relative; overflow: hidden;
-}
-.product-set-hero::before {
-  content: 'خير';
-  position: absolute; right: -2rem; top: 50%;
-  transform: translateY(-50%);
-  font-family: 'Cormorant Garamond', serif; font-size: 18rem;
-  color: rgba(255,255,255,0.03); pointer-events: none; line-height: 1;
-}
-.set-hero-label {
-  font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 1.5rem;
-  display: flex; align-items: center; gap: 0.75rem;
-}
-.set-hero-label::before { content: '★'; font-size: 0.7em; }
-.set-hero-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3rem; font-weight: 300; color: var(--sandstone-light);
-  line-height: 1.1; margin-bottom: 1rem;
-}
-.set-hero-title em { font-style: italic; color: var(--gold-light); }
-.set-hero-sub {
-  font-size: 14px; font-weight: 300; color: rgba(232,221,208,0.55); line-height: 1.8;
-  margin-bottom: 2rem;
-}
-.set-hero-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2.5rem; }
-.set-hero-item {
-  font-size: 13px; font-weight: 300; color: rgba(232,221,208,0.7);
-  display: flex; align-items: center; gap: 12px;
-}
-.set-hero-item::before {
-  content: ''; display: block; width: 20px; height: 1px;
-  background: var(--gold); flex-shrink: 0;
-}
-.set-price {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.5rem; font-weight: 300; color: var(--sandstone-light);
-  margin-bottom: 0.5rem;
-}
-.set-price-label {
-  font-size: 10px; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase;
-  color: rgba(232,221,208,0.35);
-}
-.set-visual {
-  display: flex; flex-direction: column; align-items: center;
-  gap: 1rem; padding: 2rem;
-}
-.set-zafu-large {
-  width: 180px; height: 90px; background: var(--sandstone);
-  border-radius: 50%;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.3), inset 0 -8px 20px rgba(0,0,0,0.1);
-  position: relative;
-}
-.set-zafu-large::after {
-  content: ''; position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 70%; height: 50%; background: rgba(255,255,255,0.1); border-radius: 50%;
-}
-.set-zabuton-large {
-  width: 240px; height: 24px; background: rgba(200,184,154,0.25);
-  border-radius: 4px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-}
-.set-visual-label {
-  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: rgba(200,184,154,0.35); text-align: center; margin-top: 0.5rem;
-}
-
-/* Individual product cards */
-.product-individuals {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
-  margin-bottom: 3px;
-}
-.product-card {
-  background: var(--paper); padding: 3.5rem;
-  position: relative; overflow: hidden; cursor: pointer;
-  transition: transform 0.3s;
-}
-.product-card:hover { transform: translateY(-4px); }
-.product-card::after {
-  content: ''; position: absolute; inset: 0;
-  border: 2px solid transparent; transition: border-color 0.3s; pointer-events: none;
-}
-.product-card:hover::after { border-color: var(--gold); }
-.product-card.dark { background: var(--earth); }
-.product-card.olive-bg { background: var(--olive); }
-.product-card-label {
-  font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--gold-muted); margin-bottom: 2rem;
-}
-.product-card.dark .product-card-label { color: var(--gold); }
-.product-card.olive-bg .product-card-label { color: rgba(255,255,255,0.6); }
-.product-icon {
-  width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;
-  margin-bottom: 2rem;
-}
-.product-icon svg { width: 100%; height: 100%; }
-.product-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem; font-weight: 300; color: var(--earth); margin-bottom: 0.75rem;
-  line-height: 1.1;
-}
-.product-card.dark .product-name { color: var(--sandstone-light); }
-.product-card.olive-bg .product-name { color: white; }
-.product-sub {
-  font-size: 13px; font-weight: 300; color: var(--earth-soft); line-height: 1.7;
-}
-.product-card.dark .product-sub { color: rgba(232,221,208,0.5); }
-.product-card.olive-bg .product-sub { color: rgba(255,255,255,0.7); }
-.product-items { margin-top: 2rem; display: flex; flex-direction: column; gap: 8px; }
-.product-item {
-  font-size: 12px; font-weight: 300; color: var(--earth-soft);
-  display: flex; align-items: center; gap: 10px;
-}
-.product-card.dark .product-item { color: rgba(232,221,208,0.5); }
-.product-item::before {
-  content: ''; display: block; width: 18px; height: 1px;
-  background: var(--gold-muted); flex-shrink: 0;
-}
-.product-card.dark .product-item::before { background: var(--gold); }
-
-/* ─── LINES ─── */
-#lines { background: var(--earth); padding: 9rem 0; }
-.lines-inner { max-width: 1280px; margin: 0 auto; padding: 0 5rem; }
-.lines-inner .section-label { color: var(--gold); }
-.lines-inner .section-label::before { background: var(--gold); }
-.lines-inner .section-title { color: var(--sandstone-light); }
-.lines-grid {
-  display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 1px; margin-top: 4rem; background: rgba(255,255,255,0.05);
-}
-.line-card {
-  background: var(--earth); padding: 3.5rem 2.5rem; transition: background 0.3s;
-}
-.line-card:hover { background: var(--earth-mid); }
-.line-arabic {
-  font-family: 'Cormorant Garamond', serif; font-size: 3rem;
-  color: rgba(200,184,154,0.12); margin-bottom: 1.5rem; line-height: 1;
-}
-.line-name {
-  font-family: 'Cormorant Garamond', serif; font-size: 1.35rem;
-  font-weight: 300; color: var(--sandstone); margin-bottom: 0.5rem;
-}
-.line-sub {
-  font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 1.75rem;
-}
-.line-items { display: flex; flex-direction: column; gap: 6px; }
-.line-item { font-size: 13px; font-weight: 300; color: rgba(232,221,208,0.4); }
-
-/* ─── IDENTITY ─── */
-#identity { background: var(--paper); padding: 9rem 0; }
-.identity-inner { max-width: 1280px; margin: 0 auto; padding: 0 5rem; }
-.identity-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; margin-top: 4.5rem; }
-.identity-card { padding: 3rem; background: var(--soft-white); }
-.identity-card-title {
-  font-size: 10px; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
-  color: var(--gold-muted); margin-bottom: 2rem; padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(42,36,32,0.08);
-}
-.palette-swatches { display: flex; flex-direction: column; gap: 12px; }
-.swatch-row { display: flex; gap: 10px; align-items: center; }
-.swatch { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; }
-.swatch-label { font-size: 13px; font-weight: 300; color: var(--earth-soft); }
-.swatch-label span { font-size: 10px; color: var(--earth-soft); opacity: 0.55; display: block; }
-.tagline-list { display: flex; flex-direction: column; gap: 1rem; }
-.tagline-item {
-  font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
-  font-weight: 300; font-style: italic; color: var(--earth);
-  padding: 0.9rem 0; border-bottom: 1px solid rgba(42,36,32,0.06);
-  transition: color 0.2s; display: flex; align-items: center; justify-content: space-between;
-}
-.tagline-item.active { color: var(--clay); font-size: 1.3rem; }
-.tagline-item .check { color: var(--gold); font-size: 0.8rem; }
-.voice-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.voice-pill {
-  font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 7px 16px; border: 1px solid rgba(42,36,32,0.15);
-  color: var(--earth-soft); transition: all 0.2s;
-}
-.voice-pill:hover { background: var(--earth); color: var(--sandstone-light); border-color: var(--earth); }
-.type-samples { display: flex; flex-direction: column; gap: 1.75rem; }
-.type-sample-serif { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--earth); line-height: 1; }
-.type-sample-sans { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--earth-soft); }
-.type-sample-body { font-size: 14px; font-weight: 300; color: var(--earth-soft); line-height: 1.9; }
-
-/* ─── LAUNCH ─── */
-#launch { background: var(--soft-white); padding: 9rem 0; }
-.launch-inner { max-width: 1280px; margin: 0 auto; padding: 0 5rem; }
-.phases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 4.5rem; }
-.phase-card {
-  background: var(--paper); padding: 4rem 3.5rem;
-  position: relative; overflow: hidden;
-}
-.phase-card::before {
-  content: ''; position: absolute; top: 0; left: 0;
-  width: 3px; height: 0; background: var(--gold); transition: height 0.5s;
-}
-.phase-card:hover::before { height: 100%; }
-.phase-num {
-  font-family: 'Cormorant Garamond', serif; font-size: 6rem; font-weight: 300;
-  color: var(--sandstone); line-height: 1; margin-bottom: 1.5rem;
-}
-.phase-title {
-  font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--earth); margin-bottom: 2rem;
-}
-.phase-items { display: flex; flex-direction: column; gap: 12px; }
-.phase-item {
-  font-size: 13px; font-weight: 300; color: var(--earth-soft);
-  padding-left: 1.25rem; position: relative; line-height: 1.6;
-}
-.phase-item::before {
-  content: ''; position: absolute; left: 0; top: 10px;
-  width: 5px; height: 1px; background: var(--gold-muted);
-}
-.phase-item.done { color: var(--olive); }
-.phase-item.done::before { background: var(--olive); }
-
-/* ─── STORY ─── */
-#story {
-  background: var(--earth); padding: 11rem 0;
-  text-align: center; position: relative; overflow: hidden;
-}
-#story::before {
-  content: 'خير'; position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: 'Cormorant Garamond', serif; font-size: 35rem;
-  color: rgba(255,255,255,0.02); pointer-events: none; line-height: 1;
-}
-.story-inner {
-  max-width: 860px; margin: 0 auto; padding: 0 4rem;
-  position: relative; z-index: 1;
-}
-.story-inner .section-label { justify-content: center; color: var(--gold); }
-.story-inner .section-label::before { display: none; }
-.story-inner .section-label::after {
-  content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
-}
-.story-inner .section-title { color: var(--sandstone-light); margin: 1.5rem 0 3rem; font-size: clamp(3rem, 6vw, 5rem); }
-.story-inner .section-title em { color: var(--gold-light); }
-.story-body {
-  font-size: 17px; font-weight: 300; line-height: 2.1;
-  color: rgba(232,221,208,0.6); margin-bottom: 4rem;
-}
-.story-cta { display: inline-flex; flex-direction: column; align-items: center; gap: 1.5rem; }
-.story-cta .btn-primary { background: var(--gold); color: var(--earth); padding: 18px 56px; font-size: 12px; }
-.story-cta .btn-primary:hover { background: var(--gold-light); }
-.story-note {
-  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-  color: rgba(232,221,208,0.25);
-}
-
-/* ─── FOOTER ─── */
-footer {
-  background: var(--earth-mid); padding: 5rem;
-  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; align-items: start;
-}
-.footer-brand .nav-logo { display: block; margin-bottom: 1.25rem; color: var(--sandstone-light); font-size: 1.6rem; }
-.footer-brand p {
-  font-size: 13px; font-weight: 300; color: rgba(232,221,208,0.4);
-  line-height: 1.8; max-width: 220px;
-}
-.footer-tm { font-size: 10px; letter-spacing: 0.1em; color: rgba(184,154,90,0.45); margin-top: 1.25rem; }
-.footer-col-title {
-  font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 1.75rem;
-}
-.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.footer-links a {
-  font-size: 13px; font-weight: 300; color: rgba(232,221,208,0.4);
-  text-decoration: none; transition: color 0.2s;
-}
-.footer-links a:hover { color: var(--sandstone); }
-.footer-bottom {
-  background: var(--earth); padding: 1.5rem 5rem;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.footer-bottom p {
-  font-size: 11px; font-weight: 300; letter-spacing: 0.1em;
-  color: rgba(232,221,208,0.22);
-}
-.footer-arabic {
-  font-family: 'Cormorant Garamond', serif; font-size: 1.75rem;
-  color: rgba(200,184,154,0.18);
-}
-
-/* ─── ANIMATIONS ─── */
-@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeIn { to { opacity: 1; } }
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
-.reveal-delay-5 { transition-delay: 0.5s; }
-
-/* ─── MOBILE ─── */
-@media (max-width: 960px) {
-  nav { padding: 1.25rem 1.5rem; }
-  nav.scrolled { padding: 0.9rem 1.5rem; }
-  .nav-links { display: none; }
-  #hero { grid-template-columns: 1fr; }
-  .hero-left { padding: 7rem 2.5rem 5rem; }
-  .hero-right { display: none; }
-  .philosophy-inner, .values-inner, .products-inner, .lines-inner,
-  .identity-inner, .launch-inner, .story-inner { padding: 0 2rem; }
-  .philosophy-inner { grid-template-columns: 1fr; gap: 3.5rem; }
-  .values-grid { grid-template-columns: 1fr 1fr; }
-  .product-set-hero { grid-template-columns: 1fr; }
-  .product-individuals { grid-template-columns: 1fr; }
-  .products-header { grid-template-columns: 1fr; }
-  .lines-grid { grid-template-columns: 1fr 1fr; }
-  .identity-grid, .phases-grid { grid-template-columns: 1fr; }
-  footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem; }
-  .footer-bottom { padding: 1.25rem 2rem; }
-  .philosophy-stat { flex-direction: column; gap: 1.5rem; }
+/* MOBILE */
+@media (max-width:900px){
+  .wrap{padding:0 1.5rem}
+  .nav-links{display:none}
+  #hero{grid-template-columns:1fr;min-height:auto}
+  .hero-copy{padding:8rem 1.5rem 4.5rem}
+  .hero-visual{min-height:46vh}
+  section{padding:5.5rem 0}
+  .section-head,.ritual-grid,.story-grid{grid-template-columns:1fr;gap:2.5rem}
+  .set{grid-template-columns:1fr}
+  .set .photo{min-height:300px}
+  .set-body{padding:3rem 1.75rem}
+  .pieces{grid-template-columns:1fr}
+  .piece-body{padding:2.25rem 1.75rem 2.75rem}
+  .pillars{grid-template-columns:1fr}
+  .steps li{grid-template-columns:3.2rem 1fr;gap:1rem}
+  .foot{grid-template-columns:1fr;gap:2.25rem}
 }
 </style>
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursor-ring"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="nav-logo">KHAIR <span>خير</span></a>
-  <ul class="nav-links">
-    <li><a href="#philosophy">Philosophy</a></li>
-    <li><a href="#products">Products</a></li>
-    <li><a href="#lines">Collections</a></li>
-    <li><a href="#launch">Launch</a></li>
-  </ul>
-  <a href="#story" class="nav-cta">Get Early Access</a>
+<nav id="nav" aria-label="Main">
+  <div class="wrap">
+    <a href="#hero" class="logo" aria-label="KHAIR home">KHAIR<span>خير</span></a>
+    <ul class="nav-links">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#ritual">Evening Ritual</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">Thai Kapok · Made in Thailand</div>
-    <h1 class="hero-title">
-      <strong>Khair — خير</strong>
-      The Good<br>That <em>Flows</em><br>Into Your<br>Life.
-    </h1>
-    <p class="hero-body">
-      A wellness brand built on a single belief — that goodness begins with presence. Our meditation cushions are made in Thailand with 100% kapok fill and a 100% cotton cover. Nothing unnecessary.
-    </p>
-    <div class="hero-actions">
-      <a href="#products" class="btn-primary">See the Collection</a>
-      <a href="#philosophy" class="btn-ghost">Our Philosophy</a>
-    </div>
+<main>
+<!-- 1. HERO -->
+<section id="hero" aria-label="Introduction">
+  <div class="hero-copy">
+    <div class="eyebrow">Goodness in Every Breath</div>
+    <h1>Make Space<br>for the <em>Ritual.</em></h1>
+    <p>Thoughtfully crafted essentials for your quiet moments.</p>
+    <div><a href="#collection" class="btn">Discover the Collection</a></div>
   </div>
-  <div class="hero-right">
-    <div class="hero-visual">
-      <div class="hero-visual-inner">
-        <div class="cushion-stack">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:5rem;color:rgba(42,36,32,0.1);line-height:1;text-align:center;margin-bottom:0.5rem;">خير</div>
-          <div class="zafu"></div>
-          <div class="zabuton"></div>
-          <div class="hero-visual-label">Thai Kapok Meditation Set</div>
-        </div>
-      </div>
-    </div>
-    <div class="hero-tag">
-      <div class="hero-tag-eyebrow">Brand Promise</div>
-      <div class="hero-tag-text">"Goodness begins with presence."</div>
-    </div>
+  <div class="hero-visual" aria-hidden="true">
+    <!-- PHOTO SLOT hero: Owl Photography, Meditation Set in a home corner, Slate & Stone. Replace the div below with <img src="images/hero-set.jpg" alt="..."> -->
+    <div class="photo texture"></div>
+    <div class="hero-mark">خير</div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-bar" aria-hidden="true">
-  <div class="marquee-track">
-    <span class="marquee-item accent">Thai Kapok Fill</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item">Made in Thailand</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item accent">Made for Stillness</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item">100% Cotton Shell</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item accent">KHAIR™</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item">Goodness in Every Breath</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item accent">Zafu · Zabuton · Set</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item">Made for Your Practice</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item accent">Thai Kapok Fill</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item">Made in Thailand</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item accent">Made for Stillness</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item">100% Cotton Shell</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item accent">KHAIR™</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item">Goodness in Every Breath</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item accent">Zafu · Zabuton · Set</span>
-    <span class="marquee-item">·</span>
-    <span class="marquee-item">Made for Your Practice</span>
-    <span class="marquee-item">·</span>
-  </div>
-</div>
-
-<!-- PHILOSOPHY -->
-<section id="philosophy">
-  <div class="philosophy-inner">
-    <div class="philosophy-text">
-      <div class="section-label reveal">Philosophy</div>
-      <h2 class="section-title reveal reveal-delay-1">
-        Wellness is not<br>an escape —<br>it's a <em>return.</em>
-      </h2>
-      <p class="reveal reveal-delay-2">
-        KHAIR was created for modern, intentional individuals seeking calm and clarity. Not performance. Not aesthetics. A return to yourself — through materials that feel clean, products that pull you into the moment, and rituals that add meaning to ordinary days.
-      </p>
-      <p class="reveal reveal-delay-3">
-        Made in Thailand with kapok fiber — the traditional fill of the kapok tree. Every cushion is made to ground your practice. This is not yoga gear. This is goodness you can feel.
-      </p>
-      <div class="philosophy-stat reveal reveal-delay-4">
-        <div class="stat-item">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Kapok Fill</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">Cotton Cover</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">∞</div>
-          <div class="stat-label">Moments of Presence</div>
-        </div>
-      </div>
-    </div>
-    <div class="philosophy-quote reveal reveal-delay-2">
-      <blockquote>
-        "In a world of noise, KHAIR is a return to presence — a reminder that wellness is not a luxury, but a ritual of being fully alive."
-      </blockquote>
-      <cite>— KHAIR Brand Story</cite>
-    </div>
-  </div>
-</section>
-
-<!-- VALUES -->
-<section id="values">
-  <div class="values-inner">
-    <div class="values-header">
-      <div class="section-label reveal">Brand Values</div>
-      <h2 class="section-title reveal reveal-delay-1">Five pillars.<br><em>One intention.</em></h2>
-    </div>
-    <div class="values-grid">
-      <div class="value-card reveal">
-        <div class="value-num">01</div>
-        <div class="value-title">Purity</div>
-        <div class="value-desc">Materials that feel clean and grounded. Nothing unnecessary.</div>
-      </div>
-      <div class="value-card reveal reveal-delay-1">
-        <div class="value-num">02</div>
-        <div class="value-title">Presence</div>
-        <div class="value-desc">Products designed to pull you into the moment — away from noise, into stillness.</div>
-      </div>
-      <div class="value-card reveal reveal-delay-2">
-        <div class="value-num">03</div>
-        <div class="value-title">Goodness</div>
-        <div class="value-desc">Everything must add to your life. Never distract from it. Good energy in every object.</div>
-      </div>
-      <div class="value-card reveal reveal-delay-3">
-        <div class="value-num">04</div>
-        <div class="value-title">Simplicity</div>
-        <div class="value-desc">Minimal, elegant, intentional. No clutter. No performance. Only what matters.</div>
-      </div>
-      <div class="value-card reveal reveal-delay-4">
-        <div class="value-num">05</div>
-        <div class="value-title">Ritual</div>
-        <div class="value-desc">Wellness is a practice, not a performance. Built into daily life, not performed for others.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRODUCTS -->
-<section id="products">
-  <div class="products-inner">
-    <div class="products-header">
+<!-- 2. HERITAGE COLLECTION -->
+<section id="collection">
+  <div class="wrap">
+    <div class="section-head">
       <div>
-        <div class="section-label reveal">The Collection</div>
-        <h2 class="section-title reveal reveal-delay-1">Start with<br>the <em>Set.</em></h2>
+        <div class="eyebrow reveal">The Heritage Collection</div>
+        <h2 class="reveal">Two pieces.<br>One <em>quiet</em> corner.</h2>
       </div>
-      <div class="products-header-right">
-        <p class="reveal reveal-delay-2">Begin with our flagship Thai Kapok Meditation Set — the complete foundation for your practice. Then build your ritual with individual pieces.</p>
-      </div>
+      <p class="lede reveal">A round zafu and a square zabuton, filled with natural Thai kapok. Made to belong in your space, not take it over.</p>
     </div>
 
-    <!-- FLAGSHIP SET -->
-    <div class="product-set-hero reveal">
-      <div class="set-hero-content">
-        <div class="set-hero-label">Flagship · Start Here</div>
-        <div class="set-hero-title">KHAIR Thai Kapok<br><em>Meditation Set</em></div>
-        <div class="set-hero-sub">The complete foundation for your practice. Zafu + Zabuton, made in Thailand with 100% kapok fill and a 100% cotton cover.</div>
-        <div class="set-hero-items">
-          <div class="set-hero-item">Round Zafu meditation cushion — Thai kapok fill</div>
-          <div class="set-hero-item">Matching Zabuton floor mat — ankle, shin & knee support</div>
-          <div class="set-hero-item">100% cotton shell — earth-tone palette</div>
-          <div class="set-hero-item">Made in Thailand</div>
+    <article class="set reveal">
+      <!-- PHOTO SLOT set: flagship. Owl Photography, zafu on zabuton, same colorway -->
+      <div class="photo texture" aria-hidden="true"></div>
+      <div class="set-body">
+        <div class="role">Complete</div>
+        <h3>Meditation <em>Set</em></h3>
+        <p>A coordinated zafu and zabuton for your home practice. Two pieces that create a dedicated space for your ritual.</p>
+        <ul class="details">
+          <li>One round zafu and one square zabuton</li>
+          <li>Both filled with natural Thai kapok</li>
+          <li>Cushioned, softly supportive feel</li>
+          <li>Matched in a single colorway</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="pieces">
+      <article class="piece reveal">
+        <!-- PHOTO SLOT zabuton: true size and proportions (CD 11/3) -->
+        <div class="photo" aria-hidden="true"></div>
+        <div class="piece-body">
+          <div class="role">Ground</div>
+          <h3>Zabuton</h3>
+          <p>A cushioned foundation for your ritual. A compact square floor cushion for meditation, floor seating and quiet moments at home.</p>
+          <ul class="details">
+            <li>Filled with natural Thai kapok</li>
+            <li>Compact, personal size</li>
+            <li>Three colorways</li>
+          </ul>
         </div>
-        <div class="set-price">Early 2027</div>
-        <div class="set-price-label">Launching on Amazon · Join the Founding Circle</div>
-      </div>
-      <div class="set-visual">
-        <div class="set-zafu-large"></div>
-        <div class="set-zabuton-large"></div>
-        <div class="set-visual-label">Zafu + Zabuton · Thai Kapok Set</div>
-      </div>
+      </article>
+      <article class="piece reveal">
+        <!-- PHOTO SLOT zafu -->
+        <div class="photo" aria-hidden="true"></div>
+        <div class="piece-body">
+          <div class="role">Begin</div>
+          <h3>Zafu</h3>
+          <p>A place to begin your practice. A round meditation cushion for breathwork, reflection and everyday rituals. A personal place to sit, settle in and begin.</p>
+          <ul class="details">
+            <li>Filled with natural Thai kapok</li>
+            <li>Cushioned, softly supportive feel</li>
+            <li>Three colorways</li>
+          </ul>
+        </div>
+      </article>
     </div>
 
-    <!-- INDIVIDUAL PRODUCTS -->
-    <div class="product-individuals">
-      <div class="product-card reveal">
-        <div class="product-card-label">Khair Stillness · Individual</div>
-        <div class="product-icon">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="32" cy="38" rx="26" ry="13" fill="var(--sandstone)" opacity="0.35"/>
-            <ellipse cx="32" cy="34" rx="22" ry="11" fill="var(--sandstone)" opacity="0.65"/>
-            <ellipse cx="32" cy="30" rx="16" ry="8" fill="var(--sandstone)"/>
-          </svg>
-        </div>
-        <div class="product-name">KHAIR Zafu</div>
-        <div class="product-sub">Round meditation cushion. Thai kapok fill. 100% cotton shell. Elevates the pelvis, aligns the spine, sustains your practice.</div>
-        <div class="product-items">
-          <div class="product-item">Thai kapok fill</div>
-          <div class="product-item">100% cotton shell</div>
-          <div class="product-item">Earth-tone palette</div>
-          <div class="product-item">Made in Thailand</div>
-        </div>
-      </div>
-
-      <div class="product-card dark reveal reveal-delay-1">
-        <div class="product-card-label">Khair Stillness · Individual</div>
-        <div class="product-icon">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="26" width="52" height="14" rx="3" fill="var(--sandstone)" opacity="0.25"/>
-            <rect x="6" y="28" width="52" height="10" rx="2" fill="var(--sandstone)" opacity="0.55"/>
-            <rect x="6" y="30" width="52" height="6" rx="1" fill="var(--sandstone)"/>
-          </svg>
-        </div>
-        <div class="product-name">KHAIR Zabuton</div>
-        <div class="product-sub">Floor meditation mat. Thai kapok fill. Decompresses ankles, shins, and knees. The ground beneath your stillness.</div>
-        <div class="product-items">
-          <div class="product-item">Thai kapok fill</div>
-          <div class="product-item">100% cotton shell</div>
-          <div class="product-item">Large format floor mat</div>
-          <div class="product-item">Made in Thailand</div>
-        </div>
-      </div>
+    <div class="colorways reveal" aria-label="Colorways">
+      <div class="cw"><i class="sw" style="background:linear-gradient(135deg,var(--slate) 50%,var(--stone) 50%)"></i><div><strong>Slate &amp; Stone</strong><span>Quiet, grounded, architectural</span></div></div>
+      <div class="cw"><i class="sw" style="background:var(--crimson)"></i><div><strong>Crimson Dusk</strong><span>Warmth with depth</span></div></div>
+      <div class="cw"><i class="sw" style="background:var(--forest)"></i><div><strong>Forest Mist</strong><span>Soft and natural</span></div></div>
     </div>
-
-    <!-- STUDIO BOLSTER -->
-    <div class="product-card olive-bg reveal" style="margin-top:3px;">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;">
-        <div>
-          <div class="product-card-label">Khair Stillness · B2B</div>
-          <div class="product-name">KHAIR Studio Bolster</div>
-          <div class="product-sub">The primary B2B volume driver. Built for yoga studios, meditation centers, and retreat spaces. Studios buy by the dozen.</div>
-          <div class="product-items" style="margin-top:1.5rem;">
-            <div class="product-item" style="color:rgba(255,255,255,0.65);">Wholesale via Faire.com</div>
-            <div class="product-item" style="color:rgba(255,255,255,0.65);">Studio & retreat partnerships</div>
-            <div class="product-item" style="color:rgba(255,255,255,0.65);">Custom logo available</div>
-          </div>
-        </div>
-        <div style="text-align:center;padding:2rem;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:5rem;color:rgba(255,255,255,0.15);line-height:1;">B2B</div>
-          <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:0.5rem;">Studio Edition</div>
-        </div>
-      </div>
-    </div>
+    <p class="note reveal">Photography of the collection is on its way. Join the list below for collection updates.</p>
   </div>
 </section>
 
-<!-- LINES -->
-<section id="lines">
-  <div class="lines-inner">
-    <div class="section-label reveal">Sub-Brand Architecture</div>
-    <h2 class="section-title reveal reveal-delay-1">Five collections.<br><em>One world.</em></h2>
-    <div class="lines-grid">
-      <div class="line-card reveal">
-        <div class="line-arabic">خير</div>
-        <div class="line-name">KHAIR STILLNESS</div>
-        <div class="line-sub">Meditation & Rest</div>
-        <div class="line-items">
-          <div class="line-item">Thai Kapok Set</div>
-          <div class="line-item">Zafu Cushion</div>
-          <div class="line-item">Zabuton Mat</div>
-          <div class="line-item">Studio Bolster</div>
-        </div>
-      </div>
-      <div class="line-card reveal reveal-delay-1">
-        <div class="line-arabic">خير</div>
-        <div class="line-name">KHAIR FLOW</div>
-        <div class="line-sub">Yoga & Movement</div>
-        <div class="line-items">
-          <div class="line-item">Meditation Mats</div>
-          <div class="line-item">Cork Blocks</div>
-          <div class="line-item">Cotton Straps</div>
-        </div>
-      </div>
-      <div class="line-card reveal reveal-delay-2">
-        <div class="line-arabic">خير</div>
-        <div class="line-name">KHAIR HOME</div>
-        <div class="line-sub">Space & Atmosphere</div>
-        <div class="line-items">
-          <div class="line-item">Thai Herbal Compress</div>
-          <div class="line-item">Plai Recovery Balm</div>
-          <div class="line-item">Room Mist</div>
-        </div>
-      </div>
-      <div class="line-card reveal reveal-delay-3">
-        <div class="line-arabic">خير</div>
-        <div class="line-name">KHAIR ESSENTIALS</div>
-        <div class="line-sub">Daily Carry</div>
-        <div class="line-items">
-          <div class="line-item">Linen Eye Pillows</div>
-          <div class="line-item">Cotton Straps</div>
-          <div class="line-item">Carry Bags</div>
-        </div>
-      </div>
-      <div class="line-card reveal reveal-delay-4">
-        <div class="line-arabic">خير</div>
-        <div class="line-name">KHAIR RITUALS</div>
-        <div class="line-sub">Curated Bundles</div>
-        <div class="line-items">
-          <div class="line-item">Morning Kits</div>
-          <div class="line-item">Evening Kits</div>
-          <div class="line-item">Gift Sets</div>
-        </div>
-      </div>
+<!-- 3. EVENING RITUAL -->
+<section id="ritual">
+  <div class="wrap ritual-grid">
+    <div class="ritual-intro">
+      <div class="eyebrow reveal">The Evening Ritual</div>
+      <h2 class="reveal">Ten minutes.<br>Less noise.</h2>
+      <p class="big reveal">A moment of your own.</p>
+      <p class="lede reveal">A simple, phone-free pause at the end of the day. No special skill and no right way to do it. Just a quiet corner and ten minutes that belong to you.</p>
     </div>
+    <ol class="steps">
+      <li class="reveal"><div><div class="time">Before you begin</div><h3>Set the phone aside</h3><p>Leave it in another room, or face down and out of reach. Dim a light if you like.</p></div></li>
+      <li class="reveal"><div><div class="time">About 2 minutes</div><h3>Settle in</h3><p>Sit in your corner. Let your body find a comfortable position. Notice the room around you.</p></div></li>
+      <li class="reveal"><div><div class="time">About 6 minutes</div><h3>Breathe and be still</h3><p>Follow your breath in and out. When your thoughts wander, return to the next breath. Nothing to fix.</p></div></li>
+      <li class="reveal"><div><div class="time">About 2 minutes</div><h3>Close the day</h3><p>Name one thing from today you want to keep. Then stand, stretch and carry the quiet with you.</p></div></li>
+    </ol>
   </div>
 </section>
 
-<!-- IDENTITY -->
-<section id="identity">
-  <div class="identity-inner">
-    <div class="section-label reveal">Brand Identity</div>
-    <h2 class="section-title reveal reveal-delay-1">The visual<br><em>language.</em></h2>
-    <div class="identity-grid">
-      <div class="identity-card reveal">
-        <div class="identity-card-title">Color Palette</div>
-        <div class="palette-swatches">
-          <div class="swatch-row"><div class="swatch" style="background:var(--sandstone);"></div><div class="swatch-label">Sandstone<span>#C8B89A · Primary</span></div></div>
-          <div class="swatch-row"><div class="swatch" style="background:var(--earth);"></div><div class="swatch-label">Deep Earth<span>#2A2420 · Primary</span></div></div>
-          <div class="swatch-row"><div class="swatch" style="background:var(--olive);"></div><div class="swatch-label">Olive<span>#7A8B6F · Secondary</span></div></div>
-          <div class="swatch-row"><div class="swatch" style="background:var(--clay);"></div><div class="swatch-label">Clay<span>#A0725A · Secondary</span></div></div>
-          <div class="swatch-row"><div class="swatch" style="background:var(--soft-white);border:1px solid rgba(42,36,32,0.1);"></div><div class="swatch-label">Soft White<span>#FAF8F4 · Base</span></div></div>
-          <div class="swatch-row"><div class="swatch" style="background:var(--gold);"></div><div class="swatch-label">Gold (Matte)<span>#B89A5A · Accent</span></div></div>
-        </div>
-      </div>
-      <div class="identity-card reveal reveal-delay-1">
-        <div class="identity-card-title">Tagline — Locked ✦</div>
-        <div class="tagline-list">
-          <div class="tagline-item active">Goodness in Every Breath <span class="check">✦</span></div>
-          <div class="tagline-item" style="opacity:0.35;cursor:default;font-size:1rem;">Where Presence Begins</div>
-          <div class="tagline-item" style="opacity:0.35;cursor:default;font-size:1rem;">Made for Your Better Self</div>
-          <div class="tagline-item" style="opacity:0.35;cursor:default;font-size:1rem;">The Ritual of Goodness</div>
-          <div class="tagline-item" style="opacity:0.35;cursor:default;font-size:1rem;">Good Energy, Every Day</div>
-        </div>
-        <div style="margin-top:2.5rem;">
-          <div class="identity-card-title" style="margin-bottom:1.25rem;">Tone of Voice</div>
-          <div class="voice-list">
-            <div class="voice-pill">Calm</div>
-            <div class="voice-pill">Minimal</div>
-            <div class="voice-pill">Warm</div>
-            <div class="voice-pill">Grounded</div>
-            <div class="voice-pill">Confident</div>
-            <div class="voice-pill">Non-performative</div>
-          </div>
-        </div>
-      </div>
-      <div class="identity-card reveal reveal-delay-2">
-        <div class="identity-card-title">Typography</div>
-        <div class="type-samples">
-          <div>
-            <div style="font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-muted);margin-bottom:8px;">Display — Cormorant Garamond</div>
-            <div class="type-sample-serif">KHAIR ™</div>
-            <div class="type-sample-serif" style="font-style:italic;font-size:2rem;color:var(--clay);">Goodness</div>
-          </div>
-          <div>
-            <div style="font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-muted);margin-bottom:8px;">Label — Jost Medium</div>
-            <div class="type-sample-sans">KHAIR Stillness Collection</div>
-          </div>
-          <div>
-            <div style="font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-muted);margin-bottom:8px;">Body — Jost Light</div>
-            <div class="type-sample-body">Goodness begins with presence. Made for your quiet moments, crafted with intention.</div>
-          </div>
-          <div style="padding:1.25rem;background:var(--earth);text-align:center;">
-            <div style="font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:rgba(200,184,154,0.35);line-height:1;">خير</div>
-            <div style="font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-top:6px;">Arabic Emboss Element</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LAUNCH -->
-<section id="launch">
-  <div class="launch-inner">
-    <div class="section-label reveal">Go-To-Market</div>
-    <h2 class="section-title reveal reveal-delay-1">Three phases.<br><em>One brand.</em></h2>
-    <div class="phases-grid">
-      <div class="phase-card reveal">
-        <div class="phase-num">01</div>
-        <div class="phase-title">Foundations — Now</div>
-        <div class="phase-items">
-          <div class="phase-item done">Brand identity complete ✓</div>
-          <div class="phase-item done">KHAIR™ trademark filed ✓</div>
-          <div class="phase-item done">Thai supplier qualification underway ✓</div>
-          <div class="phase-item">Amazon Brand Registry</div>
-          <div class="phase-item">Product photography</div>
-          <div class="phase-item">FBA prep & logistics</div>
-        </div>
-      </div>
-      <div class="phase-card reveal reveal-delay-1">
-        <div class="phase-num">02</div>
-        <div class="phase-title">Launch — Early 2027</div>
-        <div class="phase-items">
-          <div class="phase-item">Amazon FBA — Thai Kapok Set (hero ASIN)</div>
-          <div class="phase-item">Individual Zafu & Zabuton listings</div>
-          <div class="phase-item">PPC — review velocity focus</div>
-          <div class="phase-item">Studio Bolster — Faire.com B2B</div>
-          <div class="phase-item">Micro wellness influencer seeding</div>
-          <div class="phase-item">January wellness spike target</div>
-        </div>
-      </div>
-      <div class="phase-card reveal reveal-delay-2">
-        <div class="phase-num">03</div>
-        <div class="phase-title">Expansion — 2027</div>
-        <div class="phase-items">
-          <div class="phase-item">KHAIR Flow — yoga accessories</div>
-          <div class="phase-item">KHAIR Home — Thai herbal line</div>
-          <div class="phase-item">KHAIR Essentials — accessories</div>
-          <div class="phase-item">Studio & retreat partnerships</div>
-          <div class="phase-item">Subscription ritual boxes</div>
-          <div class="phase-item">International wholesale</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STORY CTA -->
+<!-- 4. OUR STORY -->
 <section id="story">
-  <div class="story-inner">
-    <div class="section-label">Brand Story</div>
-    <h2 class="section-title">
-      Goodness you<br>can <em>feel.</em>
-    </h2>
-    <p class="story-body">
-      KHAIR — خير — means goodness in Arabic. It was created to bring that goodness back into daily life. Made in Thailand with kapok fiber — the traditional fill of the kapok tree — each cushion is designed to support your practice, ground your space, and remind you that presence is the beginning of everything.
-    </p>
-    <div class="story-cta">
-      <a href="mailto:info@khairwellness.com" class="btn-primary">Join the Founding Circle</a>
-      <div class="story-note">Early access · Limited launch · 2027</div>
+  <div class="wrap story-grid">
+    <div>
+      <div class="eyebrow reveal">Our Story</div>
+      <h2 class="reveal">Goodness in<br>every <em>breath.</em></h2>
+      <p class="reveal">KHAIR (خير) means goodness. The brand began with a simple idea: make room for a few quiet minutes in the day, in a corner of home that feels like yours.</p>
+      <p class="reveal">Our roots are in Thailand. Our cushions are made there and filled with natural Thai kapok, a soft, cloud-like fiber. Simple pieces, considered colors and a calm presence in the room.</p>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><h3>Rooted in Thailand</h3><p>Made in Thailand and filled with natural Thai kapok.</p></div>
+      <div class="pillar"><h3>Thoughtful design</h3><p>Pieces you are glad to keep in view, designed to belong in your home.</p></div>
+      <div class="pillar"><h3>Intentional living</h3><p>Fewer, better things, chosen with care.</p></div>
+      <div class="pillar"><h3>Everyday rituals</h3><p>A simple, repeatable moment that is yours. Not performed for anyone else.</p></div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- 5. COMMUNITY -->
+<section id="community">
+  <div class="wrap">
+    <div class="eyebrow reveal">Community</div>
+    <h2 class="reveal">Join the <em>KHAIR</em> list.</h2>
+    <p class="lede reveal">Brand stories, ritual inspiration and collection updates. Occasional, never noisy.</p>
+    <div class="join reveal">
+      <a class="btn ghost" href="mailto:info@khairwellness.com?subject=Join%20the%20KHAIR%20list&amp;body=Please%20add%20me%20to%20the%20KHAIR%20email%20list.%20I%20agree%20to%20receive%20brand%20stories%2C%20ritual%20inspiration%20and%20collection%20updates%20from%20KHAIR.%20I%20can%20unsubscribe%20at%20any%20time.">Join by email</a>
+      <p class="consent">Sending this email asks us to add you to the KHAIR list. We will only use your address for these updates, and you can unsubscribe at any time by replying “unsubscribe.” See our <a href="privacy.html">privacy notice</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 6. FOOTER -->
 <footer>
-  <div class="footer-brand">
-    <a href="#" class="nav-logo" style="color:var(--sandstone-light);">KHAIR <span>خير</span></a>
-    <p>Goodness, presence, and intentional living. Thai kapok meditation cushions — made in Thailand.</p>
-    <div class="footer-tm">KHAIR™ · USPTO Serial No. 99887138 · © 2026 Mjohnson IGP LLC</div>
-  </div>
-  <div>
-    <div class="footer-col-title">Products</div>
-    <ul class="footer-links">
-      <li><a href="#products">Thai Kapok Set</a></li>
-      <li><a href="#products">KHAIR Zafu</a></li>
-      <li><a href="#products">KHAIR Zabuton</a></li>
-      <li><a href="#products">Studio Bolster</a></li>
-    </ul>
-  </div>
-  <div>
-    <div class="footer-col-title">Brand</div>
-    <ul class="footer-links">
-      <li><a href="#philosophy">Philosophy</a></li>
-      <li><a href="#values">Values</a></li>
-      <li><a href="#identity">Identity</a></li>
-      <li><a href="#launch">Launch Plan</a></li>
-      <li><a href="#story">Brand Story</a></li>
-    </ul>
-  </div>
-  <div>
-    <div class="footer-col-title">Contact</div>
-    <ul class="footer-links">
-      <li><a href="mailto:info@khairwellness.com">info@khairwellness.com</a></li>
-      <li><a href="#">Wholesale Inquiries</a></li>
-      <li><a href="#">Studio Partnerships</a></li>
-      <li><a href="#">Press</a></li>
-    </ul>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#hero" class="logo">KHAIR<span>خير</span></a>
+        <p class="sig">Goodness in Every Breath.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#collection">The Heritage Collection</a></li>
+          <li><a href="#ritual">The Evening Ritual</a></li>
+          <li><a href="#story">Our Story</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@khairwellness.com">info@khairwellness.com</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <!-- Approved social links go here once confirmed -->
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 KHAIR™ · Mjohnson IGP LLC</span>
+      <span>Make Space for the Ritual.</span>
+    </div>
   </div>
 </footer>
-<div class="footer-bottom">
-  <p>© 2026 KHAIR™ — Mjohnson IGP LLC · All rights reserved · Made in Thailand</p>
-  <div class="footer-arabic">خير</div>
-</div>
 
 <script>
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursor-ring');
-let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-document.addEventListener('mousemove', e => {
-  mouseX = e.clientX; mouseY = e.clientY;
-  cursor.style.transform = `translate(${mouseX - 5}px, ${mouseY - 5}px)`;
-});
-function animateRing() {
-  ringX += (mouseX - ringX - 19) * 0.1;
-  ringY += (mouseY - ringY - 19) * 0.1;
-  ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-  requestAnimationFrame(animateRing);
-}
-animateRing();
-
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
-
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-reveals.forEach(el => observer.observe(el));
+(function(){
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('solid',window.scrollY>40);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>
